@@ -16,6 +16,9 @@ const REFUSED = [[(c) => c.startsWith('scripts.'), 'runs commands on the compute
 const SECRETS = [/\bsk-[A-Za-z0-9_-]{20,}/, /\bgh[pousr]_[A-Za-z0-9]{30,}/, /\bAKIA[0-9A-Z]{16}\b/, /\bxox[baprs]-[A-Za-z0-9-]{20,}/, /-----BEGIN [A-Z ]*PRIVATE KEY-----/, /\beyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}\./];
 
 export const files = (root) => ['apps', 'recipes'].flatMap((dir) => { try { return readdirSync(path.join(root, dir)).filter((f) => f.endsWith('.json')).sort().map((f) => `${dir}/${f}`); } catch { return []; } });
+export const VERSION = /^(0|[1-9]\d{0,4})\.(0|[1-9]\d{0,4})\.(0|[1-9]\d{0,4})$/;
+/** Which of two versions is newer: above zero when a is, below when b is. */
+export const compareVersions = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]; };
 const isObject = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 const str = (v) => (typeof v === 'string' ? v.trim() : '');
 
@@ -37,7 +40,8 @@ export function check(root, rel) {
   for (const re of SECRETS) if (re.test(text)) errors.push('Something in the file looks like a credential (a key or a token). Remove it.');
   if (/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}/.test(text.replace(/"author"\s*:\s*"[^"]*"/, ''))) warnings.push('The file contains what looks like an email address. Check that it is meant to be public.');
   if (/(\/Users\/|\/home\/|[A-Z]:\\\\Users\\\\)[A-Za-z0-9._-]+/.test(text)) warnings.push('The file contains what looks like a path on someone\'s computer.');
-  const item = { kind, path: rel, sha256: createHash('sha256').update(text, 'utf8').digest('hex'), author: str(o.author).slice(0, 60), license: o.license };
+  if (o.changes !== undefined && typeof o.changes !== 'string') errors.push('"changes" must be a sentence saying what is different in this version.');
+  const item = { kind, path: rel, sha256: createHash('sha256').update(text, 'utf8').digest('hex'), author: str(o.author).slice(0, 60), license: o.license, changes: str(o.changes).replace(/\s+/g, ' ').slice(0, 300) };
 
   if (kind === 'recipe') {
     const r = o.recipe;
@@ -45,7 +49,9 @@ export function check(root, rel) {
     if (!str(r.name)) errors.push('The recipe has no name.');
     if (str(r.instructions).length < 10) errors.push('The recipe does not describe what the app should do.');
     if (str(r.instructions).length > 5000) errors.push('The recipe\'s description is longer than 5,000 characters.');
-    Object.assign(item, { name: str(r.name).slice(0, 80), summary: str(r.summary).slice(0, 400) || str(r.instructions).slice(0, 200), tags: [], category: 'other', icon: '✎', version: '', appId: '',
+    // a recipe's version is on the envelope: the recipe itself is only words
+    if (o.recipeVersion !== undefined && !VERSION.test(str(o.recipeVersion))) errors.push('"recipeVersion" must look like 1.0.0.');
+    Object.assign(item, { name: str(r.name).slice(0, 80), summary: str(r.summary).slice(0, 400) || str(r.instructions).slice(0, 200), tags: [], category: 'other', icon: '✎', version: VERSION.test(str(o.recipeVersion)) ? str(o.recipeVersion) : '1.0.0', appId: '',
       facts: { capabilities: [], origins: [], secrets: 0, connections: 0, needs: 0, addresses: 0, folders: 0, background: false, quick: false } });
   } else {
     const p = o.package, d = isObject(p) ? p.definition : null;
@@ -54,6 +60,7 @@ export function check(root, rel) {
     if (!/^[a-z0-9]+([.-][a-z0-9]+)+$/.test(str(d.id))) errors.push('The app\'s "id" must look like author.app-name.');
     if (str(d.id).startsWith('examples.')) errors.push('The app\'s id starts with "examples.", which is kept for apps that come with the workspace. Give it your own.');
     if (!str(d.name)) errors.push('The app has no name.');
+    if (!VERSION.test(str(d.version))) errors.push('The app\'s "version" must look like 1.0.0: three numbers, raised each time the app changes.');
     if (!str(d.description)) errors.push('The app has no description: say in a sentence what it is for.');
     if (!isObject(d.views) || !isObject(d.views.compact)) errors.push('The app has no compact view.');
     const caps = Array.isArray(d.capabilities) ? d.capabilities.filter((c) => typeof c === 'string') : [];
@@ -85,4 +92,23 @@ export function asks(item) {
   if (f.background) out.push('runs in the background');
   if (f.needs) out.push('feeds "Needs me"');
   return `${out.length ? out.join('; ') : 'keeps to itself: nothing outside this computer'}. Permissions: ${f.capabilities.join(', ') || 'none'}.`;
+}
+
+/**
+ * A change to a file that is already listed must be a new version of the same thing. `before` is
+ * what the list would have said about the file as it was (from check()); `now` is what it says now.
+ */
+export function checkChange(before, now) {
+  const errors = [], warnings = [];
+  if (!before || !now || before.sha256 === now.sha256) return { errors, warnings };
+  if (before.appId !== now.appId) errors.push(`This file is already listed as the app ${before.appId}. A different app needs a file of its own.`);
+  if (compareVersions(now.version, before.version) <= 0) errors.push(`This changes something already listed at version ${before.version}, but still says version ${now.version}. Raise the version: people who added it are offered the update only when it is higher.`);
+  if (!now.changes) warnings.push('Say what is different in "changes": it is shown to people before they update.');
+  if (before.author !== now.author) warnings.push(`The author changes from ${before.author} to ${now.author}.`);
+  if (now.kind === 'app') {
+    const more = now.facts.capabilities.filter((c) => !before.facts.capabilities.includes(c)), sites = now.facts.origins.filter((o) => !before.facts.origins.includes(o));
+    if (more.length) warnings.push(`This version asks for more than the last: ${more.join(', ')}.`);
+    if (sites.length) warnings.push(`This version contacts sites the last did not: ${sites.join(', ')}.`);
+  }
+  return { errors, warnings };
 }

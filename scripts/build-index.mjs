@@ -16,7 +16,10 @@ const items = [];
 for (const rel of files(root)) {
   const r = check(root, rel);
   if (r.errors.length) { console.error(`Left out of the list (it has errors): ${rel}`); continue; }
-  items.push(r.item);
+  // when it last changed, from the history (absent in a copy without one)
+  let updated = '';
+  try { updated = execFileSync('git', ['log', '-1', '--format=%cs', '--', rel], { cwd: root, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch { /* no history here */ }
+  items.push({ ...r.item, updated });
 }
 items.sort((a, b) => a.kind.localeCompare(b.kind) || a.name.localeCompare(b.name));
 writeFileSync(path.join(root, 'index.json'), `${JSON.stringify({ format: INDEX, version: 1, commit, generatedAt: new Date().toISOString().slice(0, 10), items }, null, 1)}\n`);

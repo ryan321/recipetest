@@ -14,6 +14,10 @@ In the workspace: **Create App → Find an app → Community → Turn on**. The 
 
 The easy way is from the workspace itself: an app's **⋯ → Share → Share with the community**, or **Share…** beside a recipe under Settings → Recipes. It makes the file and opens this repository's "new file" page in your browser with it filled in; GitHub takes you through proposing it. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Versions and ratings
+
+Everything here has a version, and a change to it must raise that version; the workspace then offers the update to people who added it, and they decide. Each app and recipe also has an issue labelled `rating`: a 👍 or 👎 there is counted and shown in the workspace. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## What "reviewed" means
 
 Each file was checked automatically (well formed, no credentials left in it, nothing a shared app may not ask for) and read by a person before it was merged. That catches the obvious. It is not a guarantee: read what an app asks for when you add it, as you would with any app from someone else.

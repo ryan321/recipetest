@@ -30,6 +30,23 @@ It needs only Node 20 or later. The same checks run on every pull request.
 
 The checks print, for each app, what it will ask of whoever adds it. That line is what a reviewer reads first.
 
+## Versions
+
+Everything listed has a version: three numbers, like `1.0.0`.
+
+- **An app's** is the `version` in its definition. **A recipe's** is `recipeVersion` on the file (1.0.0 when absent).
+- To change something already listed, propose a change to the same file and **raise the version**. The checks refuse a change that does not. Raise the last number for a fix, the middle for something new, the first when people who use it will have to set something up again.
+- Say what is different in `"changes"`: one sentence, shown in the workspace before anyone updates.
+- An app must keep its `id`: that is how the workspace knows the new version is the same app. People who added it keep their data and settings when they update; anything new it asks for is theirs to allow.
+- Nobody is updated automatically. The workspace shows that a newer version exists; each person decides.
+- Earlier versions are not lost: they are this repository's history.
+
+The checks on a change also tell the reviewer what the new version asks for that the last one did not.
+
+## Ratings
+
+Each listed app and recipe has an issue here labelled `rating`. A 👍 or 👎 on its first post is a rating (one per GitHub account, changeable); comments are for saying why. The counts are collected into `ratings.json` a few times a day and shown in the workspace, which also has a button that opens the right issue. Do not open rating issues by hand: one is made when something is listed.
+
 ## After it is merged
 
 `index.json` is rebuilt automatically and your app or recipe appears in the workspace's Community list the next time someone refreshes it. To change it later, propose a change to the same file and raise the app's `version`.

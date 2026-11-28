@@ -12,6 +12,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the list says when each file last changed
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -24,4 +26,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.json
           git commit -m "Rebuild the list for ${GITHUB_SHA::7}"
+          git pull --rebase --quiet
           git push

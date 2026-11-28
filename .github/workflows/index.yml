@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
     paths: ['apps/**', 'recipes/**', 'scripts/**']
+  workflow_dispatch:
 permissions:
   contents: write
 concurrency: rebuild-index

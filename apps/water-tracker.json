@@ -1,0 +1,423 @@
+{
+  "format": "adaptive-workspace.community-entry",
+  "version": 1,
+  "kind": "app",
+  "author": "ryan321",
+  "license": "MIT",
+  "package": {
+    "format": "adaptive-workspace.app-package",
+    "formatVersion": 1,
+    "exportedAt": "2026-11-28",
+    "definition": {
+      "schemaVersion": 1,
+      "id": "ryan321.water-tracker",
+      "version": "1.0.0",
+      "name": "Water Tracker",
+      "icon": "💧",
+      "category": "daily",
+      "keywords": [
+        "hydration",
+        "health",
+        "drink",
+        "habit",
+        "daily goal"
+      ],
+      "description": "Count what you drink today against a goal you set, with one tap for a glass or a bottle.",
+      "minSize": {
+        "width": 240,
+        "height": 220
+      },
+      "defaultSize": {
+        "width": 360,
+        "height": 420
+      },
+      "color": "blue",
+      "capabilities": [
+        "collections.read",
+        "collections.write"
+      ],
+      "settings": {
+        "goal": {
+          "type": "integer",
+          "label": "Daily goal (ml)",
+          "default": 2000,
+          "min": 250,
+          "max": 6000
+        },
+        "glass": {
+          "type": "integer",
+          "label": "A glass is (ml)",
+          "default": 250,
+          "min": 50,
+          "max": 1000
+        },
+        "bottle": {
+          "type": "integer",
+          "label": "A bottle is (ml)",
+          "default": 500,
+          "min": 100,
+          "max": 2000
+        }
+      },
+      "collections": {
+        "drinks": {
+          "label": "Drinks",
+          "fields": {
+            "ml": {
+              "type": "integer",
+              "label": "Millilitres",
+              "required": true,
+              "min": 1,
+              "max": 5000
+            }
+          }
+        }
+      },
+      "nodes": {
+        "all": {
+          "kind": "query",
+          "connector": "collections",
+          "operation": "list",
+          "input": {
+            "collection": "drinks",
+            "orderBy": "createdAt",
+            "dir": "desc"
+          }
+        },
+        "today": {
+          "kind": "compute",
+          "value": {
+            "op": "filter",
+            "in": {
+              "op": "coalesce",
+              "args": [
+                {
+                  "ref": "nodes.all.items"
+                },
+                {
+                  "lit": []
+                }
+              ]
+            },
+            "where": {
+              "op": "eq",
+              "args": [
+                {
+                  "op": "startOf",
+                  "args": [
+                    {
+                      "ref": "item.createdAt"
+                    },
+                    "day"
+                  ]
+                },
+                {
+                  "op": "startOf",
+                  "args": [
+                    {
+                      "op": "now",
+                      "args": []
+                    },
+                    "day"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "total": {
+          "kind": "compute",
+          "value": {
+            "op": "coalesce",
+            "args": [
+              {
+                "op": "sum",
+                "args": [
+                  {
+                    "op": "pluck",
+                    "args": [
+                      {
+                        "ref": "nodes.today"
+                      },
+                      "ml"
+                    ]
+                  }
+                ]
+              },
+              0
+            ]
+          }
+        }
+      },
+      "actions": {
+        "glass": {
+          "kind": "connector",
+          "connector": "collections",
+          "operation": "insert",
+          "input": {
+            "collection": "drinks",
+            "values": {
+              "op": "object",
+              "fields": {
+                "ml": {
+                  "ref": "settings.glass"
+                }
+              }
+            }
+          }
+        },
+        "bottle": {
+          "kind": "connector",
+          "connector": "collections",
+          "operation": "insert",
+          "input": {
+            "collection": "drinks",
+            "values": {
+              "op": "object",
+              "fields": {
+                "ml": {
+                  "ref": "settings.bottle"
+                }
+              }
+            }
+          }
+        },
+        "undo": {
+          "kind": "connector",
+          "connector": "collections",
+          "operation": "delete",
+          "input": {
+            "collection": "drinks",
+            "id": {
+              "ref": "event.item.id"
+            }
+          }
+        }
+      },
+      "status": [
+        {
+          "when": {
+            "op": "gte",
+            "args": [
+              {
+                "ref": "nodes.total"
+              },
+              {
+                "ref": "settings.goal"
+              }
+            ]
+          },
+          "level": "good",
+          "text": "Goal reached"
+        }
+      ],
+      "views": {
+        "compact": {
+          "type": "stack",
+          "gap": "sm",
+          "padding": "sm",
+          "children": [
+            {
+              "type": "gauge",
+              "label": "Today",
+              "value": {
+                "ref": "nodes.total"
+              },
+              "min": 0,
+              "max": {
+                "ref": "settings.goal"
+              },
+              "style": "bar",
+              "detail": {
+                "op": "concat",
+                "args": [
+                  {
+                    "ref": "nodes.total"
+                  },
+                  " of ",
+                  {
+                    "ref": "settings.goal"
+                  },
+                  " ml"
+                ]
+              }
+            },
+            {
+              "type": "row",
+              "gap": "sm",
+              "align": "center",
+              "wrap": true,
+              "children": [
+                {
+                  "type": "button",
+                  "label": "＋ Glass",
+                  "onClick": {
+                    "action": "glass"
+                  },
+                  "variant": "primary"
+                },
+                {
+                  "type": "button",
+                  "label": "＋ Bottle",
+                  "onClick": {
+                    "action": "bottle"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "stack",
+              "gap": "none",
+              "grow": true,
+              "children": [
+                {
+                  "type": "list",
+                  "items": {
+                    "ref": "nodes.today"
+                  },
+                  "title": {
+                    "op": "concat",
+                    "args": [
+                      {
+                        "ref": "item.ml"
+                      },
+                      " ml"
+                    ]
+                  },
+                  "meta": {
+                    "op": "formatDate",
+                    "args": [
+                      {
+                        "ref": "item.createdAt"
+                      },
+                      "relative"
+                    ]
+                  },
+                  "itemActions": [
+                    {
+                      "action": "undo",
+                      "label": "Remove",
+                      "tone": "danger"
+                    }
+                  ],
+                  "emptyText": "Nothing yet today",
+                  "max": 30
+                }
+              ]
+            }
+          ]
+        },
+        "expanded": {
+          "type": "stack",
+          "gap": "sm",
+          "padding": "md",
+          "scroll": true,
+          "children": [
+            {
+              "type": "gauge",
+              "label": "Today",
+              "value": {
+                "ref": "nodes.total"
+              },
+              "min": 0,
+              "max": {
+                "ref": "settings.goal"
+              },
+              "style": "bar",
+              "detail": {
+                "op": "concat",
+                "args": [
+                  {
+                    "ref": "nodes.total"
+                  },
+                  " of ",
+                  {
+                    "ref": "settings.goal"
+                  },
+                  " ml"
+                ]
+              }
+            },
+            {
+              "type": "row",
+              "gap": "sm",
+              "align": "center",
+              "wrap": true,
+              "children": [
+                {
+                  "type": "button",
+                  "label": "＋ Glass",
+                  "onClick": {
+                    "action": "glass"
+                  },
+                  "variant": "primary"
+                },
+                {
+                  "type": "button",
+                  "label": "＋ Bottle",
+                  "onClick": {
+                    "action": "bottle"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "title": "Today",
+              "children": [
+                {
+                  "type": "list",
+                  "items": {
+                    "ref": "nodes.today"
+                  },
+                  "title": {
+                    "op": "concat",
+                    "args": [
+                      {
+                        "ref": "item.ml"
+                      },
+                      " ml"
+                    ]
+                  },
+                  "meta": {
+                    "op": "formatDate",
+                    "args": [
+                      {
+                        "ref": "item.createdAt"
+                      },
+                      "relative"
+                    ]
+                  },
+                  "itemActions": [
+                    {
+                      "action": "undo",
+                      "label": "Remove",
+                      "tone": "danger"
+                    }
+                  ],
+                  "emptyText": "Nothing yet today",
+                  "max": 60
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "tags": [
+        "everyday",
+        "health"
+      ]
+    },
+    "requires": {
+      "connectors": [
+        "collections"
+      ],
+      "capabilities": [
+        "collections.read",
+        "collections.write"
+      ],
+      "origins": [],
+      "settings": []
+    }
+  }
+}

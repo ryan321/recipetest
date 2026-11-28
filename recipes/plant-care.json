@@ -1,0 +1,21 @@
+{
+  "format": "adaptive-workspace.community-entry",
+  "version": 1,
+  "kind": "recipe",
+  "author": "ryan321",
+  "license": "MIT",
+  "recipe": {
+    "format": "adaptive-workspace.recipe",
+    "version": 1,
+    "name": "Plant Care",
+    "summary": "Which plants need water today, and when each was last watered.",
+    "instructions": "A list of my house plants. For each: its name, where it is, and how many days it can go between waterings. Show the plants that are due today or overdue at the top, with how many days late they are, and the rest below with the day they are next due. A button on each plant marks it watered today. Let me add and remove plants.",
+    "requirements": [
+      "A clear mark on plants that are overdue",
+      "One tap to mark a plant watered"
+    ],
+    "adjustable": [
+      "How many days ahead to warn"
+    ]
+  }
+}

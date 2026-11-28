@@ -1,0 +1,183 @@
+{
+  "format": "adaptive-workspace.community-entry",
+  "version": 1,
+  "kind": "app",
+  "author": "ryan321",
+  "license": "MIT",
+  "package": {
+    "format": "adaptive-workspace.app-package",
+    "formatVersion": 1,
+    "exportedAt": "2026-11-28",
+    "definition": {
+      "schemaVersion": 1,
+      "id": "ryan321.meeting-cost",
+      "version": "1.0.0",
+      "name": "Meeting Cost",
+      "icon": "⏱",
+      "category": "tools",
+      "keywords": [
+        "meetings",
+        "cost",
+        "time",
+        "rate",
+        "calendar",
+        "productivity"
+      ],
+      "description": "What a meeting costs: the number of people, what an hour of each is worth, and how long it runs. Opens from its icon.",
+      "minSize": {
+        "width": 240,
+        "height": 220
+      },
+      "defaultSize": {
+        "width": 360,
+        "height": 360
+      },
+      "quick": true,
+      "state": {
+        "people": {
+          "type": "number",
+          "default": 6
+        },
+        "rate": {
+          "type": "number",
+          "default": 80
+        },
+        "minutes": {
+          "type": "number",
+          "default": 45
+        }
+      },
+      "nodes": {
+        "cost": {
+          "kind": "compute",
+          "value": {
+            "op": "mul",
+            "args": [
+              {
+                "ref": "state.people"
+              },
+              {
+                "ref": "state.rate"
+              },
+              {
+                "op": "div",
+                "args": [
+                  {
+                    "ref": "state.minutes"
+                  },
+                  60
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "views": {
+        "compact": {
+          "type": "stack",
+          "gap": "sm",
+          "padding": "sm",
+          "children": [
+            {
+              "type": "row",
+              "gap": "sm",
+              "align": "center",
+              "wrap": true,
+              "children": [
+                {
+                  "type": "numberInput",
+                  "bind": {
+                    "state": "people"
+                  },
+                  "label": "People",
+                  "min": 1,
+                  "step": 1
+                },
+                {
+                  "type": "numberInput",
+                  "bind": {
+                    "state": "rate"
+                  },
+                  "label": "Per hour, each",
+                  "min": 0,
+                  "step": 5
+                },
+                {
+                  "type": "numberInput",
+                  "bind": {
+                    "state": "minutes"
+                  },
+                  "label": "Minutes",
+                  "min": 5,
+                  "step": 5
+                }
+              ]
+            },
+            {
+              "type": "metric",
+              "label": "This meeting costs",
+              "value": {
+                "op": "formatCurrency",
+                "args": [
+                  {
+                    "ref": "nodes.cost"
+                  }
+                ]
+              },
+              "size": "lg",
+              "detail": {
+                "op": "concat",
+                "args": [
+                  {
+                    "ref": "state.people"
+                  },
+                  " people for ",
+                  {
+                    "ref": "state.minutes"
+                  },
+                  " minutes"
+                ]
+              }
+            },
+            {
+              "type": "text",
+              "value": {
+                "op": "concat",
+                "args": [
+                  "Weekly, for a year: ",
+                  {
+                    "op": "formatCurrency",
+                    "args": [
+                      {
+                        "op": "mul",
+                        "args": [
+                          {
+                            "ref": "nodes.cost"
+                          },
+                          48
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "variant": "caption",
+              "tone": "muted"
+            }
+          ]
+        }
+      },
+      "capabilities": [],
+      "tags": [
+        "management",
+        "everyday"
+      ]
+    },
+    "requires": {
+      "connectors": [],
+      "capabilities": [],
+      "origins": [],
+      "settings": []
+    }
+  }
+}

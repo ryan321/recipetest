@@ -1,0 +1,19 @@
+{
+  "format": "adaptive-workspace.community-entry",
+  "version": 1,
+  "kind": "recipe",
+  "author": "ryan321",
+  "license": "MIT",
+  "recipe": {
+    "format": "adaptive-workspace.recipe",
+    "version": 1,
+    "name": "Trip Packing",
+    "summary": "A packing list that remembers what you always forget.",
+    "instructions": "A packing list for a trip. Items have a name and a group (clothes, toiletries, documents, electronics, other) and can be ticked off as packed. Show how many are left to pack, and the unpacked ones first, grouped. A button clears all the ticks for the next trip without deleting the items. Let me add items quickly by typing a name and pressing Enter.",
+    "requirements": [
+      "Grouped by kind of thing",
+      "One button to start again for the next trip"
+    ],
+    "adjustable": []
+  }
+}

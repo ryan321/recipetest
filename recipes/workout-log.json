@@ -1,0 +1,21 @@
+{
+  "format": "adaptive-workspace.community-entry",
+  "version": 1,
+  "kind": "recipe",
+  "author": "ryan321",
+  "license": "MIT",
+  "recipe": {
+    "format": "adaptive-workspace.recipe",
+    "version": 1,
+    "name": "Workout Log",
+    "summary": "Write down each session and see whether you are keeping it up.",
+    "instructions": "A log of exercise sessions: the date, what I did (run, swim, weights, or anything I type), how many minutes, and an optional note. Show this week's total minutes against a weekly goal, how many sessions this week, and my current streak of weeks in which I met the goal. Below, a chart of minutes per week for the last twelve weeks and the list of sessions, newest first.",
+    "requirements": [
+      "A weekly total against a goal",
+      "A chart of the last twelve weeks"
+    ],
+    "adjustable": [
+      "The weekly goal in minutes"
+    ]
+  }
+}

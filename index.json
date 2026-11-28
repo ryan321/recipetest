@@ -1,7 +1,7 @@
 {
  "format": "adaptive-workspace.community-index",
  "version": 1,
- "commit": "8846bea3c31cae7ba0e834bdc8b131a8ba2d9d2e",
+ "commit": "3085d2a73d61ce1c1cdf1ee65e36e8bbfdec5475",
  "generatedAt": "2026-11-28",
  "items": [
   {
@@ -10,6 +10,7 @@
    "sha256": "230af215d7e515916c2f50055c830521b8f6d1ca6287d51c66feda4f52e1c5c8",
    "author": "ryan321",
    "license": "MIT",
+   "changes": "",
    "name": "Meeting Cost",
    "summary": "What a meeting costs: the number of people, what an hour of each is worth, and how long it runs. Opens from its icon.",
    "tags": [
@@ -30,7 +31,8 @@
     "folders": 0,
     "background": false,
     "quick": true
-   }
+   },
+   "updated": "2026-11-28"
   },
   {
    "kind": "app",
@@ -38,6 +40,7 @@
    "sha256": "583c7e52fbb3e8846ac2a8e6af1ced18fa9a3508f06e7e0a88a8133e6be3e163",
    "author": "ryan321",
    "license": "MIT",
+   "changes": "",
    "name": "Reading List",
    "summary": "Books and articles to read, being read and finished, with who wrote them and what you thought.",
    "tags": [
@@ -60,7 +63,8 @@
     "folders": 0,
     "background": false,
     "quick": false
-   }
+   },
+   "updated": "2026-11-28"
   },
   {
    "kind": "app",
@@ -68,6 +72,7 @@
    "sha256": "c2d9fbf8b3f91576a844bccbc38d2e2bf5807678b0aa679054116acd4fbd9d63",
    "author": "ryan321",
    "license": "MIT",
+   "changes": "",
    "name": "Water Tracker",
    "summary": "Count what you drink today against a goal you set, with one tap for a glass or a bottle.",
    "tags": [
@@ -91,7 +96,8 @@
     "folders": 0,
     "background": false,
     "quick": false
-   }
+   },
+   "updated": "2026-11-28"
   },
   {
    "kind": "recipe",
@@ -99,12 +105,13 @@
    "sha256": "baff89ba9a2cf5bffa7c4ba5d2fc825ee4108ecd8bf5e561f32cb9c483fc3ebe",
    "author": "ryan321",
    "license": "MIT",
+   "changes": "",
    "name": "Plant Care",
    "summary": "Which plants need water today, and when each was last watered.",
    "tags": [],
    "category": "other",
    "icon": "✎",
-   "version": "",
+   "version": "1.0.0",
    "appId": "",
    "facts": {
     "capabilities": [],
@@ -116,7 +123,8 @@
     "folders": 0,
     "background": false,
     "quick": false
-   }
+   },
+   "updated": "2026-11-28"
   },
   {
    "kind": "recipe",
@@ -124,12 +132,13 @@
    "sha256": "d1c14137c58576b59ce93ba93bd14efdf7071c62eb93700fa09d47793a26e463",
    "author": "ryan321",
    "license": "MIT",
+   "changes": "",
    "name": "Trip Packing",
    "summary": "A packing list that remembers what you always forget.",
    "tags": [],
    "category": "other",
    "icon": "✎",
-   "version": "",
+   "version": "1.0.0",
    "appId": "",
    "facts": {
     "capabilities": [],
@@ -141,7 +150,8 @@
     "folders": 0,
     "background": false,
     "quick": false
-   }
+   },
+   "updated": "2026-11-28"
   },
   {
    "kind": "recipe",
@@ -149,12 +159,13 @@
    "sha256": "ec1252198d9f44e3a189c6ec0d5adf8a6437389c49f97a7671f9a3c4ad2bcf31",
    "author": "ryan321",
    "license": "MIT",
+   "changes": "",
    "name": "Workout Log",
    "summary": "Write down each session and see whether you are keeping it up.",
    "tags": [],
    "category": "other",
    "icon": "✎",
-   "version": "",
+   "version": "1.0.0",
    "appId": "",
    "facts": {
     "capabilities": [],
@@ -166,7 +177,8 @@
     "folders": 0,
     "background": false,
     "quick": false
-   }
+   },
+   "updated": "2026-11-28"
   }
  ]
 }

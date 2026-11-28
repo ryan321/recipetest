@@ -1,13 +1,13 @@
 {
  "format": "adaptive-workspace.community-index",
  "version": 1,
- "commit": "3085d2a73d61ce1c1cdf1ee65e36e8bbfdec5475",
+ "commit": "5c98f89b7de9ccf5e5639de1ea185bd3ce1192e6",
  "generatedAt": "2026-11-28",
  "items": [
   {
    "kind": "app",
    "path": "apps/meeting-cost.json",
-   "sha256": "230af215d7e515916c2f50055c830521b8f6d1ca6287d51c66feda4f52e1c5c8",
+   "sha256": "49b0646b5da1a30aa14a85da100a64517dbb724ec8414d659620ccb57730145c",
    "author": "ryan321",
    "license": "MIT",
    "changes": "",
@@ -21,6 +21,12 @@
    "icon": "⏱",
    "version": "1.0.0",
    "appId": "ryan321.meeting-cost",
+   "signature": {
+    "keyId": "project-2026",
+    "value": "wEviKIRRuECIPGZLqqENIWP0ysC69PngFxE7kglU0aKrGzIA3xcPxFdRAsNu9Tmz1lhtdkCvL+WbgAwreiCECw==",
+    "digest": "972b0d10ca6d2b4f2fd5d0259e07eca78492dde60242464ad74c25598cecb513",
+    "name": "Adaptive Workspace"
+   },
    "facts": {
     "capabilities": [],
     "origins": [],
@@ -37,7 +43,7 @@
   {
    "kind": "app",
    "path": "apps/reading-list.json",
-   "sha256": "583c7e52fbb3e8846ac2a8e6af1ced18fa9a3508f06e7e0a88a8133e6be3e163",
+   "sha256": "233e2dfd2613f7eabb7742ca34e1dc509a52f2cd2faade6c5d41e2bc2a4ecce9",
    "author": "ryan321",
    "license": "MIT",
    "changes": "",
@@ -50,6 +56,12 @@
    "icon": "📚",
    "version": "1.0.0",
    "appId": "ryan321.reading-list",
+   "signature": {
+    "keyId": "project-2026",
+    "value": "VqzJLkOyQTxxBnp4q+7ffo7aDohYJEHuQ/ORX20LQUmfgkd7Dx6yEMQ6QYAp+Ia5JynFdifsINfswCNS4ms2Bw==",
+    "digest": "18af9c4f37c9287e9eec25e5ae138f31ba63ff879c0471c0f3ded969734cb4aa",
+    "name": "Adaptive Workspace"
+   },
    "facts": {
     "capabilities": [
      "collections.read",
@@ -69,7 +81,7 @@
   {
    "kind": "app",
    "path": "apps/water-tracker.json",
-   "sha256": "c2d9fbf8b3f91576a844bccbc38d2e2bf5807678b0aa679054116acd4fbd9d63",
+   "sha256": "28d0a7d3f09582f743a4ae6f4b964b16d8266ba99917ce2ec2f16d70daadc3ac",
    "author": "ryan321",
    "license": "MIT",
    "changes": "",
@@ -83,6 +95,12 @@
    "icon": "💧",
    "version": "1.0.0",
    "appId": "ryan321.water-tracker",
+   "signature": {
+    "keyId": "project-2026",
+    "value": "74OqKG4q3anLWJOjdF+GrD7Qd4RtO8rEr5Qt2umWI1ZVIdkQ8zkUishlGAnSUs3nF7MOXRdqCN+H4X9zEKG5Cg==",
+    "digest": "db5935d833a22d766c8f98cdb2985118bf83b0676d04a555e9e3f5ea82ea865b",
+    "name": "Adaptive Workspace"
+   },
    "facts": {
     "capabilities": [
      "collections.read",

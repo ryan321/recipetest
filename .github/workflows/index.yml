@@ -2,7 +2,7 @@ name: Rebuild the list
 on:
   push:
     branches: [main]
-    paths: ['apps/**', 'recipes/**', 'scripts/**']
+    paths: ['apps/**', 'recipes/**', 'scripts/**', 'trusted-keys.json']
   workflow_dispatch:
 permissions:
   contents: write

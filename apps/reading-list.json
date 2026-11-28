@@ -602,6 +602,10 @@
       ],
       "origins": [],
       "settings": []
+    },
+    "signature": {
+      "keyId": "project-2026",
+      "value": "VqzJLkOyQTxxBnp4q+7ffo7aDohYJEHuQ/ORX20LQUmfgkd7Dx6yEMQ6QYAp+Ia5JynFdifsINfswCNS4ms2Bw=="
     }
   }
 }

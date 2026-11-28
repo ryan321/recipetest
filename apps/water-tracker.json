@@ -418,6 +418,10 @@
       ],
       "origins": [],
       "settings": []
+    },
+    "signature": {
+      "keyId": "project-2026",
+      "value": "74OqKG4q3anLWJOjdF+GrD7Qd4RtO8rEr5Qt2umWI1ZVIdkQ8zkUishlGAnSUs3nF7MOXRdqCN+H4X9zEKG5Cg=="
     }
   }
 }

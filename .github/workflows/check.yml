@@ -15,7 +15,7 @@ jobs:
           node-version: 22
       # The checks are the copy on main, never the copy in the pull request: a contribution cannot loosen the rules it is checked by.
       - if: github.event_name == 'pull_request'
-        run: git fetch --depth=1 origin "${{ github.base_ref }}" && git checkout "origin/${{ github.base_ref }}" -- scripts
+        run: git fetch --depth=1 origin "${{ github.base_ref }}" && git checkout "origin/${{ github.base_ref }}" -- scripts trusted-keys.json
       # A change to something already listed must raise its version: it is compared with what is on the branch it is proposed against.
       - run: node scripts/check.mjs
         env:

@@ -43,6 +43,16 @@ Everything listed has a version: three numbers, like `1.0.0`.
 
 The checks on a change also tell the reviewer what the new version asks for that the last one did not.
 
+## Signed apps
+
+An app can carry a signature: proof that the holder of a key published exactly that definition. The workspace has the project's public key built in and shows a signed app as "✓ From Adaptive Workspace"; nothing else is ever shown that way.
+
+- Only the project signs, with a key that is not in any repository. **Do not add a `signature` to your own app**: the checks refuse one made with a key they do not know, and one that does not match.
+- A signature covers the app's id, its version and its whole definition, so any change needs signing again.
+- Once an app is listed signed, an unsigned change to it is refused: people who have it could not tell the new version came from the same place.
+- `trusted-keys.json` lists the public keys this repository's checks believe. A proposal that changes it is checked with the copy on `main`, like the scripts. The workspace does not read it: it believes only the keys built into it.
+- Signed means "from them, unchanged". It does not mean harmless: a signed app still starts with nothing allowed.
+
 ## Ratings
 
 Each listed app and recipe has an issue here labelled `rating`. A 👍 or 👎 on its first post is a rating (one per GitHub account, changeable); comments are for saying why. The counts are collected into `ratings.json` a few times a day and shown in the workspace, which also has a button that opens the right issue. Do not open rating issues by hand: one is made when something is listed.

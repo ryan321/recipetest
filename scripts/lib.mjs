@@ -1,7 +1,7 @@
 // What a shared file must look like, and what is worked out from it for the list.
 // Self-contained on purpose: it needs nothing but Node, so it runs the same for a contributor,
 // in the checks on a pull request, and when the list is rebuilt.
-import { createHash } from 'node:crypto';
+import { createHash, createPublicKey, verify } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 
@@ -19,6 +19,24 @@ export const files = (root) => ['apps', 'recipes'].flatMap((dir) => { try { retu
 export const VERSION = /^(0|[1-9]\d{0,4})\.(0|[1-9]\d{0,4})\.(0|[1-9]\d{0,4})$/;
 /** Which of two versions is newer: above zero when a is, below when b is. */
 export const compareVersions = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]; };
+// Signed apps. A signature says that the holder of a key published exactly this definition. The keys
+// believed here are in trusted-keys.json; the workspace has its own copy built in and does not read this one.
+const canonical = (v) => Array.isArray(v) ? `[${v.map((x) => canonical(x === undefined ? null : x)).join(',')}]`
+  : v && typeof v === 'object' ? `{${Object.keys(v).filter((k) => v[k] !== undefined).sort().map((k) => `${JSON.stringify(k)}:${canonical(v[k])}`).join(',')}}`
+  : JSON.stringify(v) ?? 'null';
+export const definitionDigest = (definition) => createHash('sha256').update(canonical(definition), 'utf8').digest('hex');
+export function trustedKeys(root) { try { const k = JSON.parse(readFileSync(path.join(root, 'trusted-keys.json'), 'utf8')); return Array.isArray(k) ? k : []; } catch { return []; } }
+/** null when the signature matches a trusted key; otherwise what is wrong with it. */
+export function signatureProblem(definition, signature, keys) {
+  if (!signature || typeof signature !== 'object' || typeof signature.keyId !== 'string' || typeof signature.value !== 'string') return 'The signature is not a key id and a value.';
+  const key = keys.find((k) => k.id === signature.keyId);
+  if (!key) return `It is signed with a key this repository does not know (${signature.keyId}). Remove the signature, or have the key added to trusted-keys.json.`;
+  try {
+    const pub = createPublicKey({ key: Buffer.concat([Buffer.from('302a300506032b6570032100', 'hex'), Buffer.from(key.publicKey, 'base64')]), format: 'der', type: 'spki' });
+    const line = `adaptive-workspace.app-signature.v1\n${definition.id}\n${definition.version}\n${definitionDigest(definition)}`;
+    return verify(null, Buffer.from(line, 'utf8'), pub, Buffer.from(signature.value, 'base64')) ? null : `It says it is signed by ${key.name}, but the signature does not match: the app was changed after it was signed. Sign it again, or remove the signature.`;
+  } catch { return 'The signature could not be checked.'; }
+}
 const isObject = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 const str = (v) => (typeof v === 'string' ? v.trim() : '');
 
@@ -69,10 +87,15 @@ export function check(root, rel) {
     for (const x of origins) if (!/^https:\/\/[a-z0-9.-]+(:\d+)?$/i.test(x)) errors.push(`"${x}" is not a plain https address.`);
     const settings = isObject(d.settings) ? Object.values(d.settings) : [];
     if (settings.some((s) => s?.type === 'address' && s.default !== undefined)) errors.push('A setting that asks for a server\'s address may not come with one filled in.');
+    let signature = null;
+    if (p.signature !== undefined) {
+      const keys = trustedKeys(root), wrong = signatureProblem(d, p.signature, keys);
+      if (wrong) errors.push(wrong); else signature = { keyId: p.signature.keyId, value: p.signature.value, digest: definitionDigest(d), name: keys.find((k) => k.id === p.signature.keyId).name };
+    }
     const tags = Array.isArray(d.tags) ? d.tags.filter((t) => typeof t === 'string' && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(t)).slice(0, 8) : [];
     if (!tags.length) warnings.push('The app has no tags, so it will be harder to find.');
     if (!CATEGORIES.includes(d.category)) warnings.push('The app names no category (or one that does not exist), so it will be listed under "Other".');
-    Object.assign(item, { name: str(d.name).slice(0, 80), summary: str(d.description).slice(0, 400), tags, category: CATEGORIES.includes(d.category) ? d.category : 'other', icon: str(d.icon).slice(0, 8) || '▣', version: str(d.version).slice(0, 20), appId: str(d.id),
+    Object.assign(item, { name: str(d.name).slice(0, 80), summary: str(d.description).slice(0, 400), tags, category: CATEGORIES.includes(d.category) ? d.category : 'other', icon: str(d.icon).slice(0, 8) || '▣', version: str(d.version).slice(0, 20), appId: str(d.id), signature,
       facts: { capabilities: caps, origins, secrets: Object.keys(isObject(d.secrets) ? d.secrets : {}).length, connections: Object.keys(isObject(d.connections) ? d.connections : {}).length, needs: Array.isArray(d.needs) ? d.needs.length : 0,
         addresses: settings.filter((s) => s?.type === 'address').length, folders: settings.filter((s) => s?.type === 'directoryRef').length, background: d.background === true, quick: d.quick === true } });
   }
@@ -82,6 +105,7 @@ export function check(root, rel) {
 /** In plain words, what an app will ask of whoever adds it: what a reviewer most needs to see. */
 export function asks(item) {
   if (item.kind === 'recipe') return 'A recipe: words for the AI builder. Nothing in it runs.';
+  const signed = item.signature ? `✍️ Signed by ${item.signature.name}. ` : '';
   const f = item.facts, out = [];
   if (f.origins.length) out.push(`contacts ${f.origins.map((o) => o.replace('https://', '')).join(', ')}`);
   if (f.addresses) out.push('asks for the address of a server of the user\'s own');
@@ -91,7 +115,7 @@ export function asks(item) {
   if (f.capabilities.some((c) => c.startsWith('ai.'))) out.push('talks to an AI model');
   if (f.background) out.push('runs in the background');
   if (f.needs) out.push('feeds "Needs me"');
-  return `${out.length ? out.join('; ') : 'keeps to itself: nothing outside this computer'}. Permissions: ${f.capabilities.join(', ') || 'none'}.`;
+  return `${signed}${out.length ? out.join('; ') : 'keeps to itself: nothing outside this computer'}. Permissions: ${f.capabilities.join(', ') || 'none'}.`;
 }
 
 /**
@@ -106,6 +130,7 @@ export function checkChange(before, now) {
   if (!now.changes) warnings.push('Say what is different in "changes": it is shown to people before they update.');
   if (before.author !== now.author) warnings.push(`The author changes from ${before.author} to ${now.author}.`);
   if (now.kind === 'app') {
+    if (before.signature && !now.signature) errors.push(`The listed version is signed by ${before.signature.name}. This one is not, so people who have it could not tell it came from them. Have it signed, or offer it as a different app.`);
     const more = now.facts.capabilities.filter((c) => !before.facts.capabilities.includes(c)), sites = now.facts.origins.filter((o) => !before.facts.origins.includes(o));
     if (more.length) warnings.push(`This version asks for more than the last: ${more.join(', ')}.`);
     if (sites.length) warnings.push(`This version contacts sites the last did not: ${sites.join(', ')}.`);

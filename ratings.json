@@ -1,0 +1,37 @@
+{
+ "format": "adaptive-workspace.community-ratings",
+ "version": 1,
+ "generatedAt": "2026-11-28",
+ "items": {
+  "apps/meeting-cost": {
+   "up": 0,
+   "down": 0,
+   "issue": 2
+  },
+  "apps/reading-list": {
+   "up": 0,
+   "down": 0,
+   "issue": 3
+  },
+  "apps/water-tracker": {
+   "up": 0,
+   "down": 0,
+   "issue": 4
+  },
+  "recipes/plant-care": {
+   "up": 0,
+   "down": 0,
+   "issue": 5
+  },
+  "recipes/trip-packing": {
+   "up": 0,
+   "down": 0,
+   "issue": 6
+  },
+  "recipes/workout-log": {
+   "up": 0,
+   "down": 0,
+   "issue": 7
+  }
+ }
+}

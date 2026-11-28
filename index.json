@@ -1,0 +1,172 @@
+{
+ "format": "adaptive-workspace.community-index",
+ "version": 1,
+ "commit": "8bc12c8b665b924eec2709e23d30dc554c00dbe9",
+ "generatedAt": "2026-11-28",
+ "items": [
+  {
+   "kind": "app",
+   "path": "apps/meeting-cost.json",
+   "sha256": "230af215d7e515916c2f50055c830521b8f6d1ca6287d51c66feda4f52e1c5c8",
+   "author": "ryan321",
+   "license": "MIT",
+   "name": "Meeting Cost",
+   "summary": "What a meeting costs: the number of people, what an hour of each is worth, and how long it runs. Opens from its icon.",
+   "tags": [
+    "management",
+    "everyday"
+   ],
+   "category": "tools",
+   "icon": "⏱",
+   "version": "1.0.0",
+   "appId": "ryan321.meeting-cost",
+   "facts": {
+    "capabilities": [],
+    "origins": [],
+    "secrets": 0,
+    "connections": 0,
+    "needs": 0,
+    "addresses": 0,
+    "folders": 0,
+    "background": false,
+    "quick": true
+   }
+  },
+  {
+   "kind": "app",
+   "path": "apps/reading-list.json",
+   "sha256": "583c7e52fbb3e8846ac2a8e6af1ced18fa9a3508f06e7e0a88a8133e6be3e163",
+   "author": "ryan321",
+   "license": "MIT",
+   "name": "Reading List",
+   "summary": "Books and articles to read, being read and finished, with who wrote them and what you thought.",
+   "tags": [
+    "everyday"
+   ],
+   "category": "productivity",
+   "icon": "📚",
+   "version": "1.0.0",
+   "appId": "ryan321.reading-list",
+   "facts": {
+    "capabilities": [
+     "collections.read",
+     "collections.write"
+    ],
+    "origins": [],
+    "secrets": 0,
+    "connections": 0,
+    "needs": 0,
+    "addresses": 0,
+    "folders": 0,
+    "background": false,
+    "quick": false
+   }
+  },
+  {
+   "kind": "app",
+   "path": "apps/water-tracker.json",
+   "sha256": "c2d9fbf8b3f91576a844bccbc38d2e2bf5807678b0aa679054116acd4fbd9d63",
+   "author": "ryan321",
+   "license": "MIT",
+   "name": "Water Tracker",
+   "summary": "Count what you drink today against a goal you set, with one tap for a glass or a bottle.",
+   "tags": [
+    "everyday",
+    "health"
+   ],
+   "category": "daily",
+   "icon": "💧",
+   "version": "1.0.0",
+   "appId": "ryan321.water-tracker",
+   "facts": {
+    "capabilities": [
+     "collections.read",
+     "collections.write"
+    ],
+    "origins": [],
+    "secrets": 0,
+    "connections": 0,
+    "needs": 0,
+    "addresses": 0,
+    "folders": 0,
+    "background": false,
+    "quick": false
+   }
+  },
+  {
+   "kind": "recipe",
+   "path": "recipes/plant-care.json",
+   "sha256": "baff89ba9a2cf5bffa7c4ba5d2fc825ee4108ecd8bf5e561f32cb9c483fc3ebe",
+   "author": "ryan321",
+   "license": "MIT",
+   "name": "Plant Care",
+   "summary": "Which plants need water today, and when each was last watered.",
+   "tags": [],
+   "category": "other",
+   "icon": "✎",
+   "version": "",
+   "appId": "",
+   "facts": {
+    "capabilities": [],
+    "origins": [],
+    "secrets": 0,
+    "connections": 0,
+    "needs": 0,
+    "addresses": 0,
+    "folders": 0,
+    "background": false,
+    "quick": false
+   }
+  },
+  {
+   "kind": "recipe",
+   "path": "recipes/trip-packing.json",
+   "sha256": "d1c14137c58576b59ce93ba93bd14efdf7071c62eb93700fa09d47793a26e463",
+   "author": "ryan321",
+   "license": "MIT",
+   "name": "Trip Packing",
+   "summary": "A packing list that remembers what you always forget.",
+   "tags": [],
+   "category": "other",
+   "icon": "✎",
+   "version": "",
+   "appId": "",
+   "facts": {
+    "capabilities": [],
+    "origins": [],
+    "secrets": 0,
+    "connections": 0,
+    "needs": 0,
+    "addresses": 0,
+    "folders": 0,
+    "background": false,
+    "quick": false
+   }
+  },
+  {
+   "kind": "recipe",
+   "path": "recipes/workout-log.json",
+   "sha256": "ec1252198d9f44e3a189c6ec0d5adf8a6437389c49f97a7671f9a3c4ad2bcf31",
+   "author": "ryan321",
+   "license": "MIT",
+   "name": "Workout Log",
+   "summary": "Write down each session and see whether you are keeping it up.",
+   "tags": [],
+   "category": "other",
+   "icon": "✎",
+   "version": "",
+   "appId": "",
+   "facts": {
+    "capabilities": [],
+    "origins": [],
+    "secrets": 0,
+    "connections": 0,
+    "needs": 0,
+    "addresses": 0,
+    "folders": 0,
+    "background": false,
+    "quick": false
+   }
+  }
+ ]
+}

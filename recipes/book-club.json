@@ -1,0 +1,16 @@
+{
+  "format": "adaptive-workspace.community-entry",
+  "version": 1,
+  "kind": "recipe",
+  "author": "ryan321",
+  "license": "CC0-1.0",
+  "recipe": {
+    "format": "adaptive-workspace.recipe",
+    "version": 1,
+    "name": "Book Club",
+    "summary": "What the club is reading, who picked it, and when we meet next.",
+    "instructions": "Keep a list of the books my book club has read and will read. For each: title, author, who picked it, the date we meet to talk about it, and my own rating out of five once we have. Show the next meeting at the top with how many days are left, then the books still to come, then the ones we have finished with their ratings.",
+    "requirements": ["A form to add a book", "The next meeting and the days left until it, at the top", "A rating I can set after the meeting"],
+    "adjustable": ["How many finished books to show"]
+  }
+}

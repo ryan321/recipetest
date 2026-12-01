@@ -11,7 +11,7 @@ export const LICENSES = ['MIT', 'CC0-1.0', 'Apache-2.0', 'CC-BY-4.0'];
 const MAX_BYTES = 600 * 1024;
 const CATEGORIES = ['developer', 'productivity', 'monitoring', 'tools', 'business', 'science', 'data', 'daily', 'media', 'ai', 'other'];
 // What a shared app may not ask for: the permissions where one careless "yes" does real damage.
-const REFUSED = [[(c) => c.startsWith('scripts.'), 'runs commands on the computer'], [(c) => c === 'http.write', 'sends requests that change things at a website'], [(c) => c === 'mcp.call', 'uses tools of a connected service that change things']];
+const REFUSED = [[(c) => c.startsWith('scripts.'), 'runs commands on the computer'], [(c) => c === 'ai.agent.act', 'lets an agent run commands on the computer'], [(c) => c === 'http.write', 'sends requests that change things at a website'], [(c) => c === 'mcp.call', 'uses tools of a connected service that change things']];
 // Things that look like a credential someone left in by mistake.
 const SECRETS = [/\bsk-[A-Za-z0-9_-]{20,}/, /\bgh[pousr]_[A-Za-z0-9]{30,}/, /\bAKIA[0-9A-Z]{16}\b/, /\bxox[baprs]-[A-Za-z0-9-]{20,}/, /-----BEGIN [A-Z ]*PRIVATE KEY-----/, /\beyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}\./];
 
